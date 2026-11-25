@@ -9,9 +9,8 @@ public class GameController : MonoBehaviour
     [SerializeField] private GameOverUI _gameOverUI;
     [SerializeField] private Player _player;
     [SerializeField] private float _maxTimeSeconds;
-    // Add a member variable that's a LIST (or ARRAY) of all of the objects
-    //      that the player is required to kick.
-    // This variable should be editable from the inspector.
+    [SerializeField] private List<GameObject> _requiredItems = new();
+    private readonly HashSet<GameObject> _completedItems = new();
 
     private int _commonPoints;
     private int _uncommonPoints;
@@ -24,7 +23,8 @@ public class GameController : MonoBehaviour
     {
         SetGameEnabled(false);
 
-        // Tell the HUD what the required items are.
+        _hud.SetRequiredItems(_requiredItems);
+        _hud.UpdateTimerText(_maxTimeSeconds);
     }
 
     // ------------------------------------------------------------------------
@@ -73,9 +73,7 @@ public class GameController : MonoBehaviour
     {
         SetGameEnabled(false);
 
-        // Calculate the player's total points.
-
-        // Tell the GameOverUI.
+        _gameOverUI.ShowChecklistResult(_completedItems.Count, _requiredItems.Count);
     }
 
     // ------------------------------------------------------------------------
@@ -87,16 +85,11 @@ public class GameController : MonoBehaviour
     }
 
     // ------------------------------------------------------------------------
-    // You will need to ADD PARAMETERS to this method to represent the GameObject
-    //  kicked and the rarity of that object.
-    public void Kicked()
+    public void Kicked(GameObject item)
     {
-        // Use a switch statement.
-        // Based on the rarity of the object kicked, change the number of points
-        //      for that rarity category.
-        
-
-        // Tell the HUD what item was kicked, and how many points we now have.
-        
+        if (_runGame && _requiredItems.Contains(item) && _completedItems.Add(item))
+        {
+            _hud.KickedItem(item);
+        }
     }
 }

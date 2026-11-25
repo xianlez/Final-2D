@@ -7,7 +7,18 @@ public class GameOverUI : MonoBehaviour
     // Add member variables to store references to the Text Components for the
     //      various points texts.
 
-    private string _itemString = "Final score: ";
+    public void ShowChecklistResult(int completed, int required)
+    {
+        foreach (TMP_Text label in GetComponentsInChildren<TMP_Text>(true))
+        {
+            if (label.name == "Text_FinalScore")
+                label.text = $"Targets: {completed}/{required}";
+            else if (label.name.StartsWith("Text_Final") || label.name.EndsWith("Multiplier"))
+                label.gameObject.SetActive(false);
+        }
+
+        gameObject.SetActive(true);
+    }
 
     // ------------------------------------------------------------------------
     public void Activate(int commonPoints, int uncommonPoints, int rarePoints, int finalPoints)
