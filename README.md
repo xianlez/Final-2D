@@ -20,25 +20,28 @@ row, and the countdown changes.
 
 ### Milestone 2
 - I updated my 2D cat platformer breakdown to show how each kickable item will use an ItemRarity enum with three values: Common, Uncommon, and Rare.
-- I planned how a successful kick will send the item ID and rarity to GameManager, which will increment the matching item count and immediately update that category’s score in the HUD.
+- I planned how a successful kick will send the item ID and rarity to GameController, which will increment the matching item count and immediately update that category’s score in the HUD.
 - I outlined how the Game Over screen will display the total when the timer reaches zero, using 1 point per Common item, 2 per Uncommon item, and 3 per Rare item.
 
 [Updated 2D project breakdown](https://docs.google.com/drawings/d/18tPrVe9w2xun7_xc4XZrYU94qmnqKGsJ_ilKItBDGIU/edit)
 
 #### Technical note
 
-The Milestone 1 checklist and the Milestone 2 scoring system track different
-things. The checklist identifies specific targets, while the score needs to
-include every successfully kicked item and group it by rarity. The original
-`GameController.Kicked()` only handled required items. That branch would miss
-any eligible kick on an item outside the checklist.
+The first step was to trace a successful kick from `Kickable.Kick()` to
+`GameController.Kicked()` and then to the HUD. In the Milestone 1 code,
+`GameController.Kicked()` only updated the UI if the item was on the required
+checklist. That worked for checking off targets, but it left kicks on items
+outside the checklist out of the UI update. For Milestone 2, each successfully
+kicked item needs to contribute points based on its rarity.
 
-`Kickable.Kick()` now sends the item and its `ItemRarity` to
-`GameController.Kicked()`. The controller updates the matching rarity count
-before checking the required-item list. `HUD.UpdatePointsText()` displays the
-weighted category scores immediately. At time zero, `GameController.EndGame()`
-uses the same counts to display the weighted total in `GameOverUI`. A separate
-collision callback plays the explosion and sound after impact.
+To fix this, `Kickable.Kick()` now passes both the item and its `ItemRarity` to
+`GameController.Kicked()`. The controller increments the matching rarity count
+and calls `HUD.UpdatePointsText()` before checking whether the item also needs
+to be checked off. `GameController.EndGame()` uses those same counts to
+calculate the weighted total. In a WebGL test, kicking the mug immediately
+changed the Common score from 0 to 1 and checked off the mug. When the timer
+reached zero, the Game Over screen showed a final score of 1 and one of three
+targets completed.
 
 ## Playtesting Reports
 ### Milestone 1
