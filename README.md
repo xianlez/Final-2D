@@ -19,7 +19,10 @@ the three checklist rows appear, kicking the mug moves it right and marks its
 row, and the countdown changes.
 
 ### Milestone 2
-TODO.
+- I updated my 2D cat platformer breakdown to show how each kickable item will use an ItemRarity enum with three values: Common, Uncommon, and Rare.
+- I planned how a successful kick will send the item ID and rarity to GameManager, which will increment the matching item count and immediately update that category’s score in the HUD.
+- I outlined how the Game Over screen will display the total when the timer reaches zero, using 1 point per Common item, 2 per Uncommon item, and 3 per Rare item.
+  Link：https://docs.google.com/drawings/d/18tPrVe9w2xun7_xc4XZrYU94qmnqKGsJ_ilKItBDGIU/edit
 
 ## Playtesting Reports
 ### Milestone 1
