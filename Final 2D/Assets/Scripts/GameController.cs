@@ -12,9 +12,13 @@ public class GameController : MonoBehaviour
     [SerializeField] private List<GameObject> _requiredItems = new();
     private readonly HashSet<GameObject> _completedItems = new();
 
-    private int _commonPoints;
-    private int _uncommonPoints;
-    private int _rarePoints;
+    [SerializeField] private AudioClip _music;
+
+    private int _commonCount;
+    private int _uncommonCount;
+    private int _rareCount;
+    private const int UncommonWeight = 2;
+    private const int RareWeight = 3;
     private float _timeRemaining;
     private bool _runGame;
 
@@ -23,6 +27,13 @@ public class GameController : MonoBehaviour
     {
         SetGameEnabled(false);
 
+        var music = gameObject.AddComponent<AudioSource>();
+        music.clip = _music;
+        music.loop = true;
+        music.volume = 0.35f;
+        music.Play();
+
+        RefreshScores();
         _hud.SetRequiredItems(_requiredItems);
         _hud.UpdateTimerText(_maxTimeSeconds);
     }
@@ -52,10 +63,10 @@ public class GameController : MonoBehaviour
 
         SetGameEnabled(true);
 
-        _commonPoints = 0;
-        _uncommonPoints = 0;
-        _rarePoints = 0;
-        _hud.UpdatePointsText(_commonPoints, _uncommonPoints, _rarePoints);
+        _commonCount = 0;
+        _uncommonCount = 0;
+        _rareCount = 0;
+        RefreshScores();
 
         _timeRemaining = _maxTimeSeconds;
         _hud.UpdateTimerText(_timeRemaining);
@@ -73,7 +84,9 @@ public class GameController : MonoBehaviour
     {
         SetGameEnabled(false);
 
-        _gameOverUI.ShowChecklistResult(_completedItems.Count, _requiredItems.Count);
+        int finalPoints = _commonCount + UncommonWeight * _uncommonCount + RareWeight * _rareCount;
+        _gameOverUI.Activate(_commonCount, _uncommonCount, _rareCount, finalPoints,
+            _completedItems.Count, _requiredItems.Count);
     }
 
     // ------------------------------------------------------------------------
@@ -85,11 +98,31 @@ public class GameController : MonoBehaviour
     }
 
     // ------------------------------------------------------------------------
-    public void Kicked(GameObject item)
+    public void Kicked(GameObject item, ItemRarity rarity)
     {
-        if (_runGame && _requiredItems.Contains(item) && _completedItems.Add(item))
+        if (!_runGame)
+            return;
+
+        switch (rarity)
         {
-            _hud.KickedItem(item);
+            case ItemRarity.Common:
+                _commonCount++;
+                break;
+            case ItemRarity.Uncommon:
+                _uncommonCount++;
+                break;
+            case ItemRarity.Rare:
+                _rareCount++;
+                break;
         }
+
+        RefreshScores();
+        if (_requiredItems.Contains(item) && _completedItems.Add(item))
+            _hud.KickedItem(item);
+    }
+
+    private void RefreshScores()
+    {
+        _hud.UpdatePointsText(_commonCount, _uncommonCount * UncommonWeight, _rareCount * RareWeight);
     }
 }

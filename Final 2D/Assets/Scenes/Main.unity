@@ -191,6 +191,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Donut
       objectReference: {fileID: 0}
+    - target: {fileID: 6250644049765538857, guid: 8854adbd7b8e047d6adfb198a5a08d6b, type: 3}
+      propertyPath: _rarity
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 8194929086700122499, guid: 8854adbd7b8e047d6adfb198a5a08d6b, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -719,6 +723,7 @@ MonoBehaviour:
   _gameOverUI: {fileID: 1060814027}
   _player: {fileID: 629295612}
   _maxTimeSeconds: 45
+  _music: {fileID: 8300000, guid: b471a32418be3411a879a800b02b0577, type: 3}
   _requiredItems:
   - {fileID: 512213361}
   - {fileID: 1843786643}
@@ -7209,6 +7214,10 @@ PrefabInstance:
     - target: {fileID: 7673687388793430683, guid: 8854adbd7b8e047d6adfb198a5a08d6b, type: 3}
       propertyPath: m_Name
       value: Croissant
+      objectReference: {fileID: 0}
+    - target: {fileID: 6250644049765538857, guid: 8854adbd7b8e047d6adfb198a5a08d6b, type: 3}
+      propertyPath: _rarity
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8194929086700122499, guid: 8854adbd7b8e047d6adfb198a5a08d6b, type: 3}
       propertyPath: m_Sprite

@@ -181,3 +181,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Kickable
   _rigidbody: {fileID: 3555299239006819710}
+  _rarity: 0
+  _explosionAnimator: {fileID: 9100000, guid: 3755c1e5b96a94c39bdff1384a5e1868, type: 2}
+  _explosionSound: {fileID: 8300000, guid: fd882a714237e48e390b69123666090a, type: 3}
